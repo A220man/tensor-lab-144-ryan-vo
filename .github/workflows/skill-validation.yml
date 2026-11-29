@@ -14,9 +14,6 @@ jobs:
   skill-validation:
     name: Skill Metadata Validation
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./backend
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,8 +31,6 @@ jobs:
           .venv/bin/pip install --upgrade pip
           .venv/bin/pip install -r requirements.txt
 
-      - name: Install project in development mode
-        run: .venv/bin/pip install -e .
-
       - name: Validate skill metadata
-        run: .venv/bin/python scripts/validate_skills.py
+        run: python scripts/validate_skills.py
+        working-directory: .
