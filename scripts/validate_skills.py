@@ -1,13 +1,29 @@
 """Skill metadata regression guard: validates all SKILL.md have frontmatter and conforming description length."""
 
+import re
 import sys
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 from app.services.skill_validator import SkillValidator
 
-# Expected skill count from README badge
-EXPECTED_SKILL_COUNT = 78
+# README badge reporting the expected skill count, e.g.
+# ![skills](https://img.shields.io/badge/skills-78-blue)
+SKILL_COUNT_BADGE_PATTERN = re.compile(
+    r"img\.shields\.io/badge/skills-(\d+)", re.IGNORECASE
+)
+
+
+def read_expected_skill_count(readme_path: Path = Path("README.md")) -> Optional[int]:
+    """Return the skill count declared in the README shields.io badge, or None.
+
+    The badge is the single source of truth for the expected skill count so the
+    guard fails when the README and the Skills/ tree drift apart.
+    """
+    if not readme_path.is_file():
+        return None
+    match = SKILL_COUNT_BADGE_PATTERN.search(readme_path.read_text(encoding="utf-8"))
+    return int(match.group(1)) if match else None
 
 
 def main() -> int:
@@ -65,12 +81,19 @@ def main() -> int:
         )
         exit_code = 1
 
-    # Validate skill count matches README badge
-    skill_count_diff = result.total_files - EXPECTED_SKILL_COUNT
-    if skill_count_diff != 0:
+    # Validate skill count matches the README badge.
+    expected_count = read_expected_skill_count()
+    if expected_count is None:
         issues.append(
-            f"skill count mismatch: found {result.total_files}, expected {EXPECTED_SKILL_COUNT} "
-            f"(diff: {skill_count_diff})"
+            "README.md is missing a shields.io skills badge "
+            "(![skills](https://img.shields.io/badge/skills-<N>-blue))"
+        )
+        exit_code = 1
+    elif result.total_files != expected_count:
+        diff = result.total_files - expected_count
+        issues.append(
+            f"skill count mismatch: found {result.total_files}, expected {expected_count} "
+            f"(diff: {diff})"
         )
         exit_code = 1
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.10.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## [Unreleased]
+
+### Changed
+- CI skill-count guard reads the expected count from a shields.io README badge
+  instead of a hardcoded constant; fails clearly when the badge is absent.
+
+
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
