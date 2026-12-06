@@ -40,6 +40,10 @@ jobs:
         env:
           PYTHONPATH: backend
 
+      - name: Validate skill metadata
+        run: |
+          python3 scripts/validate_skills.py
+
   frontend-test:
     name: Frontend Tests
     runs-on: ubuntu-latest

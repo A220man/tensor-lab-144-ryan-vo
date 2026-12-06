@@ -1,9 +1,11 @@
 # tensor-lab-144-ryan-vo | Ryan Vo | AI & Machine Learning
 
-Current version: `1.9.0`.
+Current version: `1.10.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
+
+![skills](https://img.shields.io/badge/skills-4-blue)
 
 **Offensive Security Skill Validator** — A tool for validating and repairing offensive security skill files (SKILL.md) against the Agent Skills specification.
 
