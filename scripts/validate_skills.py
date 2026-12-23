@@ -10,7 +10,7 @@ from app.services.skill_validator import SkillValidator
 # README badge reporting the expected skill count, e.g.
 # ![skills](https://img.shields.io/badge/skills-78-blue)
 SKILL_COUNT_BADGE_PATTERN = re.compile(
-    r"img\.shields\.io/badge/skills-(\d+)", re.IGNORECASE
+    r"img\.shields\.io/badge/skills-(\d+)(?:-\w+)?", re.IGNORECASE
 )
 
 
