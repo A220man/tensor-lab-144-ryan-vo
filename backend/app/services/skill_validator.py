@@ -153,6 +153,18 @@ class SkillValidator:
             skills=skills,
         )
 
+    def check_skill_count_matches(self, expected_count: int) -> bool:
+        """Check if the total number of skill files matches the expected count.
+
+        Args:
+            expected_count: The expected number of skill files (e.g., from README badge).
+
+        Returns:
+            True if the count matches, False otherwise.
+        """
+        skills = self.scan_skill_files()
+        return len(skills) == expected_count
+
     def generate_frontmatter(self, skill_file: SkillFile) -> str:
         if not skill_file.frontmatter:
             raise ValueError("No frontmatter data available")
